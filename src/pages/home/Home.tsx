@@ -23,8 +23,7 @@ import { isTouchscreenDevice } from "../../lib/isTouchscreenDevice";
 
 import { useApplicationState } from "../../mobx/State";
 
-import wideSVG from "/assets/wide.svg";
-
+import { BrandWordmark } from "../../components/common/BrandWordmark";
 import { PageHeader } from "../../components/ui/Header";
 import { useClient } from "../../controllers/client/ClientController";
 import { modalController } from "../../controllers/modals/ModalController";
@@ -107,7 +106,7 @@ export default observer(() => {
                         <h3>
                             <Text id="app.special.modals.onboarding.welcome" />
                             <br />
-                            <img src={wideSVG} />
+                            <BrandWordmark size={48} />
                         </h3>
                         <div className={styles.actions}>
                             <a

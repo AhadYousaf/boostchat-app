@@ -1,6 +1,5 @@
 import { Github } from "@styled-icons/boxicons-logos";
-import { BugAlt, Group, ListOl } from "@styled-icons/boxicons-regular";
-import { Link } from "react-router-dom";
+import { BugAlt, ListOl } from "@styled-icons/boxicons-regular";
 
 import styles from "./Panes.module.scss";
 import { Text } from "preact-i18n";
@@ -64,16 +63,6 @@ export function Feedback() {
                         <Text id="app.settings.pages.feedback.bug" />
                     </CategoryButton>
                 </a>
-                <Link to="/invite/Testers">
-                    <a>
-                        <CategoryButton
-                            action="chevron"
-                            icon={<Group size={24} />}
-                            description="You can report issues and discuss improvements with us directly here.">
-                            {"Join the Revolt Lounge"}
-                        </CategoryButton>
-                    </a>
-                </Link>
             </div>
         </Column>
     );

@@ -58,7 +58,8 @@ export type Fonts =
     | "Raleway"
     | "Ubuntu"
     | "Comic Neue"
-    | "Lexend";
+    | "Lexend"
+    | "DM Sans";
 
 export type MonospaceFonts =
     | "Fira Code"
@@ -92,6 +93,16 @@ export interface ThemeOptions {
 }
 
 export const FONTS: Record<Fonts, { name: string; load: () => void }> = {
+    // BoostChat brand font (matches onechat-dashboard)
+    "DM Sans": {
+        name: "DM Sans",
+        load: async () => {
+            await import("@fontsource/dm-sans/400.css");
+            await import("@fontsource/dm-sans/500.css");
+            await import("@fontsource/dm-sans/700.css");
+            await import("@fontsource/dm-sans/400-italic.css");
+        },
+    },
     "Open Sans": {
         name: "Open Sans",
         load: async () => {
@@ -256,7 +267,7 @@ export const MONOSPACE_FONTS: Record<
 export const FONT_KEYS = Object.keys(FONTS).sort();
 export const MONOSPACE_FONT_KEYS = Object.keys(MONOSPACE_FONTS).sort();
 
-export const DEFAULT_FONT = "Open Sans";
+export const DEFAULT_FONT = "DM Sans";
 export const DEFAULT_MONO_FONT = "Fira Code";
 
 // Generated from https://gitlab.insrt.uk/revolt/community/themes
@@ -289,28 +300,29 @@ export const PRESETS: Record<string, Theme> = {
         "status-streaming": "#977EFF",
         "status-invisible": "#A5A5A5",
     },
+    // BoostChat palette — mirrors onechat-dashboard (src/App.jsx `S` styles)
     dark: {
-        accent: "#FD6671",
-        background: "#191919",
-        foreground: "#F6F6F6",
-        block: "#2D2D2D",
-        "message-box": "#363636",
-        mention: "rgba(251, 255, 0, 0.06)",
-        success: "#65E572",
-        warning: "#FAA352",
-        tooltip: "#000000",
-        error: "#ED4245",
-        hover: "rgba(0, 0, 0, 0.1)",
-        "scrollbar-thumb": "#CA525A",
+        accent: "#7C5AF0",
+        background: "#0D0D12",
+        foreground: "#E2E2F0",
+        block: "#1E1E2E",
+        "message-box": "#1E1E2E",
+        mention: "rgba(124, 90, 240, 0.10)",
+        success: "#34D398",
+        warning: "#F59E0B",
+        tooltip: "#080810",
+        error: "#E05050",
+        hover: "rgba(124, 90, 240, 0.06)",
+        "scrollbar-thumb": "#2A2A3E",
         "scrollbar-track": "transparent",
-        "primary-background": "#242424",
-        "primary-header": "#363636",
-        "secondary-background": "#1E1E1E",
-        "secondary-foreground": "#C8C8C8",
-        "secondary-header": "#2D2D2D",
-        "tertiary-background": "#4D4D4D",
-        "tertiary-foreground": "#848484",
-        "status-online": "#3ABF7E",
+        "primary-background": "#16161F",
+        "primary-header": "#13131A",
+        "secondary-background": "#13131A",
+        "secondary-foreground": "#A0A0C0",
+        "secondary-header": "#16161F",
+        "tertiary-background": "#2A2A3E",
+        "tertiary-foreground": "#8080A0",
+        "status-online": "#34D398",
         "status-away": "#F39F00",
         "status-focus": "#4799F0",
         "status-busy": "#F84848",

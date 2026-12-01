@@ -1903,6 +1903,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@fontsource/dm-sans@npm:^4.5.0":
+  version: 4.5.9
+  resolution: "@fontsource/dm-sans@npm:4.5.9"
+  checksum: fa337c59e7d532e66fa97357f77c2db557d27afe58efa154bebfef2fcae91bf2c0194ef68313c3da8fe0ced17db32afb4f28c37f54e8ff285069533adfd567d8
+  languageName: node
+  linkType: hard
+
 "@fontsource/fira-code@npm:^4.4.5":
   version: 4.5.1
   resolution: "@fontsource/fira-code@npm:4.5.1"
@@ -2005,6 +2012,13 @@ __metadata:
   version: 4.5.0
   resolution: "@fontsource/space-mono@npm:4.5.0"
   checksum: 6ec1b9285b70d5ec9a5953ce9c67edbd5853fe9f847fe0e0c457e3437c0886845d7c34665f84009ebec5c6a2c8778535aa15496de1bd2b120253936662f5cbb6
+  languageName: node
+  linkType: hard
+
+"@fontsource/syne@npm:^4.5.0":
+  version: 4.5.13
+  resolution: "@fontsource/syne@npm:4.5.13"
+  checksum: b0ecede8e2fb71ba5105e70d9af85a16878ee419f8a09a07c6a7da71edcc20bbab8c7c0b320cd1ab008225919828e3839e3a455dd0227d524e5dc52c4ba5df9d
   languageName: node
   linkType: hard
 
@@ -3689,6 +3703,7 @@ __metadata:
     "@fontsource/atkinson-hyperlegible": ^4.4.5
     "@fontsource/bitter": ^4.5.7
     "@fontsource/comic-neue": ^4.4.5
+    "@fontsource/dm-sans": ^4.5.0
     "@fontsource/fira-code": ^4.4.5
     "@fontsource/inter": ^4.4.5
     "@fontsource/jetbrains-mono": ^4.4.5
@@ -3704,6 +3719,7 @@ __metadata:
     "@fontsource/roboto-mono": ^4.4.5
     "@fontsource/source-code-pro": ^4.4.5
     "@fontsource/space-mono": ^4.4.5
+    "@fontsource/syne": ^4.5.0
     "@fontsource/ubuntu": ^4.4.5
     "@fontsource/ubuntu-mono": ^4.4.5
     "@hcaptcha/react-hcaptcha": ^1.4.4

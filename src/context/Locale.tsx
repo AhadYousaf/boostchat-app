@@ -42,8 +42,8 @@ export interface Dictionary {
 
 export default observer(({ children }: Props) => {
     const locale = useApplicationState().locale;
-    const [definitions, setDefinition] = useState<Dictionary>(
-        definition as Dictionary,
+    const [definitions, setDefinition] = useState<Dictionary>(() =>
+        rebrand(definition as Dictionary),
     );
 
     const lang = locale.getLanguage();
@@ -99,6 +99,32 @@ export default observer(({ children }: Props) => {
 });
 
 /**
+ * Replace the "Revolt" product name with "BoostChat" in every translated
+ * string. Translations come from the upstream revoltchat/translations
+ * submodule, so we rebrand at load time instead of editing it.
+ * Only string values are touched; keys are left as-is.
+ */
+function rebrand<T>(value: T): T {
+    if (typeof value === "string") {
+        return value.replace(/\bRevolt\b/g, "BoostChat") as unknown as T;
+    }
+
+    if (Array.isArray(value)) {
+        return value.map(rebrand) as unknown as T;
+    }
+
+    if (value && typeof value === "object") {
+        const out: Record<string, unknown> = {};
+        for (const [key, entry] of Object.entries(value)) {
+            out[key] = rebrand(entry);
+        }
+        return out as T;
+    }
+
+    return value;
+}
+
+/**
  * Apply defaults and process dayjs entries for a langauge.
  * @param source Dictionary definition to transform
  * @returns Transformed dictionary definition
@@ -143,7 +169,7 @@ function transformLanguage(source: Dictionary) {
                 (dayjs[k] = dayjs[k].replace(/{{time}}/g, dayjs["timeFormat"])),
         );
 
-    return obj;
+    return rebrand(obj);
 }
 
 export function I18nError({ error, children }: { error: any; children?: any }) {
