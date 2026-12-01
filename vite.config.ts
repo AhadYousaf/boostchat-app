@@ -54,16 +54,16 @@ export default defineConfig({
             filename: "sw.ts",
             strategies: "injectManifest",
             manifest: {
-                name: "Revolt",
-                short_name: "Revolt",
-                description: "User-first, privacy-focused chat platform.",
+                name: "BoostChat",
+                short_name: "BoostChat",
+                description: "BoostChat worker client.",
                 categories: ["communication", "chat", "messaging"],
                 start_url: "/",
                 orientation: "portrait",
                 /*display_override: ["window-controls-overlay"],*/
                 display: "standalone",
-                background_color: "#101823",
-                theme_color: "#101823",
+                background_color: "#0d0d12",
+                theme_color: "#0d0d12",
                 icons: [
                     {
                         src: `/assets/icons/android-chrome-192x192.png`,

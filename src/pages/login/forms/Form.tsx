@@ -164,7 +164,7 @@ export const Form = observer(({ page, callback }: Props) => {
                                 : "login.subtitle"
                         }
                     />
-                    <div>(app.revolt.chat)</div>
+                    <div>({window.location.host})</div>
                 </div>
             </div>
 
